@@ -244,6 +244,7 @@ BY_SLUG = {p["slug"]: p for p in PAGES}
 # Key = page slug, or "ac" / "build" for every page of that trade. Each review: (quote, name, town, service).
 # The reviews section only appears on a page once it has at least one review.
 REVIEWS = {}
+LANDING = ["air-conditioning/installation", "air-conditioning/repair"]  # built by _build/ac_landing.py
 AREA_LINKS = {}  # no town pages: the towns are named in each page's subheadline
 AC_SLUGS = [p["slug"] for p in PAGES if p["trade"] == "ac"]
 BUILD_SLUGS = [p["slug"] for p in PAGES if p["trade"] == "build"]
@@ -684,7 +685,7 @@ def page(p):
 
 
 def sitemap():
-    urls = [(f"{SITE}/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{slug}/", "0.7") for slug in AREA_LINKS.values()]
+    urls = [(f"{SITE}/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES] + [(f"{SITE}/{slug}/", "0.7") for slug in AREA_LINKS.values()] + [(f"{SITE}/{slug}/", "0.7") for slug in LANDING]
     rows = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{pr}</priority>\n  </url>"
         for u, pr in urls)
