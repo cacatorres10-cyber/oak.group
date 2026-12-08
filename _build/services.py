@@ -9,7 +9,7 @@ import os
 from html import escape
 
 SITE = "https://www.oakgroup.company"
-EMAIL = "info@oakgroup.ltd"
+EMAIL = "ooakgroupcompany@gmail.com"
 PHONE = "07413 965823"
 PHONE_INTL = "+447413965823"
 SAME_AS = ["https://www.instagram.com/group.oak/", "https://www.facebook.com/people/Oak-Group-Company/61595795720572/"]
