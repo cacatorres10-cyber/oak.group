@@ -40,16 +40,18 @@
   };
   // Google forwarding number: for visitors who came from an ad, Google swaps the shown number
   // 07413 965823 for a tracking number. Point the tap-to-call links at the same number.
-  window.addEventListener('load', function(){
+  var gfnTries = 0;
+  function oakGfn(){
     try {
-      if(typeof window._googWcmGet !== 'function') return;
+      if(typeof window._googWcmGet !== 'function'){ if(++gfnTries < 20) setTimeout(oakGfn, 500); return; }
       window._googWcmGet(function(formatted, number){
         if(!number) return;
         var tel = 'tel:' + String(number).replace(/[^\d+]/g, '');
         document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.setAttribute('href', tel); });
       }, '07413 965823');
     } catch(e){}
-  });
+  }
+  window.addEventListener('load', oakGfn);
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');
     if(!a) return;
