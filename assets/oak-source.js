@@ -38,6 +38,18 @@
   window.oakConv = function(kind){
     try { if(window.gtag && CONV[kind]) gtag('event', 'conversion', { send_to: CONV[kind], value: 1.0, currency: 'GBP' }); } catch(e){}
   };
+  // Google forwarding number: for visitors who came from an ad, Google swaps the shown number
+  // 07413 965823 for a tracking number. Point the tap-to-call links at the same number.
+  window.addEventListener('load', function(){
+    try {
+      if(typeof window._googWcmGet !== 'function') return;
+      window._googWcmGet(function(formatted, number){
+        if(!number) return;
+        var tel = 'tel:' + String(number).replace(/[^\d+]/g, '');
+        document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.setAttribute('href', tel); });
+      }, '07413 965823');
+    } catch(e){}
+  });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href]');
     if(!a) return;
